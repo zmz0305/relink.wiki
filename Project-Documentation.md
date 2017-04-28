@@ -33,7 +33,6 @@ We divide this project in 3 major parts: frontend, backend and chat-service. The
 
 The structure of the classes are plotted as below. We have the classes of the users, instructor and student. We also define the class of the message and quiz, that inherits the class of questions.   
 
-![](https://drive.google.com/open?id=0B-6CorudhDtfTy14NlltRW5LOUk)
 
 
 
