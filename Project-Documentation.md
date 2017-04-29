@@ -34,7 +34,7 @@ We divide this project in 3 major parts: frontend, backend and chat-service. The
 The structure of the classes are plotted as below. We have the classes of the users, instructor and student. We also define the class of the message and quiz, that inherits the class of questions.   
 
 # Code Documentation
-
+```
 Backend:
 Accounts/apps.py
 
@@ -132,7 +132,7 @@ App.js
 			Return None
 		onListening()
 			Return None
-
+```
 
 
 
