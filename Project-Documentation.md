@@ -33,7 +33,105 @@ We divide this project in 3 major parts: frontend, backend and chat-service. The
 
 The structure of the classes are plotted as below. We have the classes of the users, instructor and student. We also define the class of the message and quiz, that inherits the class of questions.   
 
+# Code Documentation
 
+Backend:
+Accounts/apps.py
+
+Class AccountConfig(AppConfig):
+	Attributes:
+		name 
+Accounts/models.py
+Classes:
+Class VirtualClassroom(models.Model)
+	Attributes:
+		Date (models.DateTimeField)
+		Name (models.CharField)
+		instructorId (models.IntergetField)
+	Methods:
+		__str__(self)
+			Returns Name + instructorId
+Accounts/views.py
+Methods:
+	index(request)
+		Returns HttpResponse
+	register_view(request)
+		Returns HttpResponse
+	login_view(request)
+		Returns HttpResponse
+	logout_view(request)
+		Returns HttpResponse
+	delete_user(request)
+		Returns HttpResponse
+	insert_room_to_mongo(room, instructor_id)
+		Returns None
+	create_classroom(request)
+		Returns HttpResponse or HttpResponseServerError
+	join_room_view(request, room_id)
+		Returns HttpResponse or HttpResponseServerError
+	send_message(request)
+		Returns HttpResponse or HttpResponseServerError
+	ensure_dir(file_path)
+		Returns None
+	create_quiz(request)
+		Returns HttpResponse or HttpResponseServerError
+	send_quiz(request)
+		Returns HttpResponse or HttpResponseServerError
+	posts_quiz(request)
+		Returns HttpResponse
+	list_all_quiz(request)
+		Returns HttpResponse
+	post_topic(request)
+		Returns HttpResponseServerError
+
+Polls/apps.py
+	Classes:
+		PollsConfig(AppConfig):
+		Attributes:
+			Name
+Polls/view.py
+	Methods:
+		index(request):
+			Returns HttpRepsonse
+
+
+Chat_Service
+database/room_apis.js
+	Methods:
+		existUserInRoom(data,cb)
+			Returns None
+		joinRoom(data,cb)
+			Returns None
+		leaveRoom(data,cb)
+			Returns None
+database/room_data.js
+	Methods:
+		add_room(room_name, socketid)
+			Returns None
+		join_room(room_name, socketid)
+			Returns None
+		check_room(room_name)
+			Returns None
+
+utility/data_generator.js
+	Methods:
+		callback(err,res)
+			Returns None
+utility/utils.js
+	Methods:
+		resMsg(status,data)
+			Returns status, data
+App.js
+	Methods:
+		allowCrossDomain(req, res, next)
+			Returns None
+		dbJoinRoom(duser, drid, cb)
+			Returns None		dbCheckRoom(data, cb)
+			Return None
+		onError(error)
+			Return None
+		onListening()
+			Return None
 
 
 
